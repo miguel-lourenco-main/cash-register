@@ -6,6 +6,7 @@ export function lineItemTotal(item: AppOrderItem): number {
 }
 
 /** Order total: stored snapshot when present, otherwise summed from line items. */
+// Falls back to recomputing from items for orders saved without a total.
 export function calculateOrderTotal(order: Order): number {
   if (order.total != null) return order.total
   return order.items.reduce((sum, item) => sum + lineItemTotal(item), 0)

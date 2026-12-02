@@ -22,6 +22,7 @@ export interface ShiftSummary {
   lastOrderAt: Date | null
 }
 
+/** Raw shape returned by the orders query above (nested items and products). */
 interface ShiftOrderRow {
   id: string
   created_at: string | null
@@ -59,6 +60,7 @@ export async function getShiftSummary(shiftId: string): Promise<ShiftSummary | n
 
     markOnline()
 
+    // Supabase's inferred types don't match the nested select, so cast explicitly.
     const orders = data as unknown as ShiftOrderRow[]
     const quantitiesByProduct = new Map<string, ShiftTopItem>()
     let revenue = 0
@@ -67,6 +69,7 @@ export async function getShiftSummary(shiftId: string): Promise<ShiftSummary | n
 
     for (const order of orders) {
       let orderTotal = order.total != null ? Number(order.total) : null
+      // Orders without a stored total are recomputed from their line items.
       if (orderTotal == null) {
         orderTotal = order.order_items.reduce(
           (sum, item) =>
@@ -96,6 +99,7 @@ export async function getShiftSummary(shiftId: string): Promise<ShiftSummary | n
       }
     }
 
+    // Top 5 products by units sold during the shift.
     const topItems = [...quantitiesByProduct.values()]
       .sort((a, b) => b.quantity - a.quantity)
       .slice(0, 5)

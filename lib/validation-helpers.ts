@@ -8,6 +8,7 @@ export function isValidPhoneNumber(phone: string): boolean {
   return cleaned.length >= 10 && cleaned.length <= 15
 }
 
+// Luhn checksum: double every second digit from the right, subtract 9 when the result exceeds 9.
 export function isValidCreditCard(cardNumber: string): boolean {
   const cleaned = cardNumber.replace(/\s/g, "")
   if (!/^\d+$/.test(cleaned)) {
@@ -78,6 +79,7 @@ export function validateProductForm(values: ProductFormValues): ProductFormError
   return errors
 }
 
+// Accepts both "12,50" and "12.50" (pt-PT input). Returns NaN when unparseable.
 export function parseProductPrice(price: string): number {
   return Number.parseFloat(price.replace(",", "."))
 }

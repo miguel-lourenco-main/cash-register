@@ -8,6 +8,7 @@ export interface OperatorSession {
   shiftStartedAt: string
 }
 
+// Session lives in localStorage; returns null on the server or when the stored JSON is corrupt.
 export function readOperatorSession(): OperatorSession | null {
   if (typeof window === "undefined") return null
   try {
