@@ -8,6 +8,8 @@ export interface OperatorSession {
   shiftStartedAt: string
 }
 
+// The session is kept in localStorage so the operator stays logged in across reloads.
+// Returns null on the server or when the stored value is missing or corrupt.
 export function readOperatorSession(): OperatorSession | null {
   if (typeof window === "undefined") return null
   try {

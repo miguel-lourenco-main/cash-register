@@ -11,6 +11,7 @@ import {
 import { getDemoProductById, getDemoProducts } from "./demo-store"
 import { isLocalMode } from "./app-mode"
 
+// Falls back to demo products when local mode is on or the database is unreachable.
 export const getProducts = async (): Promise<AppProduct[]> => {
   if (isLocalMode() || isKnownOffline()) return getDemoProducts()
 
@@ -39,6 +40,7 @@ export const getProducts = async (): Promise<AppProduct[]> => {
     description: product.description ?? null,
   }))
 
+  // Display order: the seed lists (BEBIDAS, then COMIDA) take priority; other products sort by name.
   const sortedProducts = products.sort((a, b) => {
     const indexA = BEBIDAS.indexOf(a.id)
     const indexB = BEBIDAS.indexOf(b.id)

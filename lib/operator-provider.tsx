@@ -63,6 +63,7 @@ export function OperatorProvider({ children }: { children: ReactNode }) {
     setListErrorMessage(result.errorMessage ?? null)
   }, [])
 
+  // On mount: restore the saved session and load the operator list.
   useEffect(() => {
     setSession(readOperatorSession())
     refreshOperators().finally(() => setIsLoading(false))

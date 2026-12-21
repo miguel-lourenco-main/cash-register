@@ -10,6 +10,8 @@ import {
 import { createDemoOrder, getDemoOrderById, getDemoOrders } from "./demo-store"
 import { isLocalMode } from "./app-mode"
 
+// Persists the order, then its items. Without transactions, the order row is deleted
+// if the item insert fails. Connection errors fall back to a demo order.
 export async function createOrder(
   items: AppOrderItem[],
   context: CreateOrderContext,
@@ -87,6 +89,7 @@ export async function createOrder(
   }
 }
 
+// The operator join may come back under either `operator` or `operators`, depending on how the query is aliased.
 function resolveOperator(
   order: Record<string, unknown>
 ): { id: string; name: string } | null {

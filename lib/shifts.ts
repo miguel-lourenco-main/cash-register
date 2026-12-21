@@ -22,6 +22,7 @@ export interface ShiftSummary {
   lastOrderAt: Date | null
 }
 
+// Raw row shape returned by the orders query in getShiftSummary.
 interface ShiftOrderRow {
   id: string
   created_at: string | null
@@ -66,6 +67,7 @@ export async function getShiftSummary(shiftId: string): Promise<ShiftSummary | n
     let lastOrderAt: Date | null = null
 
     for (const order of orders) {
+      // Prefer the stored total; older orders may lack it, so recompute from line items.
       let orderTotal = order.total != null ? Number(order.total) : null
       if (orderTotal == null) {
         orderTotal = order.order_items.reduce(
@@ -96,6 +98,7 @@ export async function getShiftSummary(shiftId: string): Promise<ShiftSummary | n
       }
     }
 
+    // Top 5 products by quantity sold during the shift.
     const topItems = [...quantitiesByProduct.values()]
       .sort((a, b) => b.quantity - a.quantity)
       .slice(0, 5)

@@ -76,6 +76,8 @@ function upsertProductOffline(input: UpsertProductInput): ProductMutationResult 
   }
 }
 
+// Creates or updates a product through the admin-only upsert_product RPC.
+// Offline or in local mode, the change is written to the demo store instead.
 export async function upsertProduct(
   input: UpsertProductInput
 ): Promise<ProductMutationResult> {

@@ -3,11 +3,13 @@ export function isValidEmail(email: string): boolean {
   return emailRegex.test(email)
 }
 
+// Ignores formatting characters and accepts 10 to 15 digits.
 export function isValidPhoneNumber(phone: string): boolean {
   const cleaned = phone.replace(/\D/g, "")
   return cleaned.length >= 10 && cleaned.length <= 15
 }
 
+// Luhn (mod-10) checksum: double every second digit from the right.
 export function isValidCreditCard(cardNumber: string): boolean {
   const cleaned = cardNumber.replace(/\s/g, "")
   if (!/^\d+$/.test(cleaned)) {
@@ -52,6 +54,7 @@ export interface ProductFormErrors {
   image?: string
 }
 
+// Returns field-level errors; an empty object means the form is valid.
 export function validateProductForm(values: ProductFormValues): ProductFormErrors {
   const errors: ProductFormErrors = {}
 
@@ -78,6 +81,7 @@ export function validateProductForm(values: ProductFormValues): ProductFormError
   return errors
 }
 
+// Accepts a comma as the decimal separator (e.g. "3,50"). Returns NaN for invalid input.
 export function parseProductPrice(price: string): number {
   return Number.parseFloat(price.replace(",", "."))
 }
